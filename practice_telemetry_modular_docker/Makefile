@@ -1,5 +1,5 @@
 
-.PHONY: run-release run-debug run-test-release run-test-debug build-release build-debug build-test-release build-test-debug clean
+.PHONY: run-release run-debug run-test-release run-test-debug build-release build-debug build-test-release build-test-debug run-docker-debug run-docker-release run-docker-test-debug run-docker-test-release clean
 
 all:
 	$(MAKE) run-test-debug
@@ -37,3 +37,15 @@ run-debug: build-debug
 
 run-release: build-release
 	./build/release/app/app
+
+run-docker-debug:
+	docker compose run --rm --build app-debug
+
+run-docker-release:
+	docker compose run --rm --build app-release
+
+run-docker-test-debug:
+	docker compose run --rm --build test-debug
+
+run-docker-test-release:
+	docker compose run --rm --build test-release

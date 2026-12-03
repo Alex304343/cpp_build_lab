@@ -1,0 +1,31 @@
+services:
+  app-release:
+    build:
+      target: runtime
+      args:
+        MODE: release
+    image: telemetry:release
+
+  app-debug:
+    profiles: ["debug"]
+    build:
+      target: runtime
+      args:
+        MODE: debug
+    image: telemetry:debug
+
+  test-debug:
+    profiles: ["test-debug"]
+    build:
+      target: tester
+      args:
+        MODE: debug
+    image: telemetry:test-debug
+
+  test-release:
+    profiles: ["test-release"]
+    build:
+      target: tester
+      args:
+        MODE: release
+    image: telemetry:test-release
