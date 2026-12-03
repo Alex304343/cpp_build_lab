@@ -1,0 +1,76 @@
+make run-test-debug
+cmake --preset debug
+Preset CMake variables:
+
+  CALC_ENABLE_LOGGING="ON"
+  CMAKE_BUILD_TYPE="Debug"
+
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (12.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/debug
+cmake --build --preset debug --target calc_tests -j
+gmake[1]: Entering directory '/home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/debug'
+gmake[3]: Leaving directory '/home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/debug'
+gmake[2]: Leaving directory '/home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/debug'
+gmake[1]: Leaving directory '/home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/debug'
+./build/debug/tests/calc_tests
+Running main() from /home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/debug/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from CalcTest
+[ RUN      ] CalcTest.AddsNumbers
+[LOG] add() called
+[LOG] add() called
+/home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/tests/calc_test.cpp:6: Failure
+Expected equality of these values:
+  add(-1, 1)
+    Which is: 0
+  1
+
+[  FAILED  ] CalcTest.AddsNumbers (0 ms)
+[ RUN      ] CalcTest.MultipliesNumbers
+[LOG] mul() called
+[LOG] mul() called
+[       OK ] CalcTest.MultipliesNumbers (0 ms)
+[----------] 2 tests from CalcTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CalcTest.AddsNumbers
+
+ 1 FAILED TEST
+make: *** [Makefile:24: run-test-debug] Error 1
+
+make run-release
+cmake --preset release
+Preset CMake variables:
+
+  CALC_ENABLE_LOGGING="OFF"
+  CMAKE_BUILD_TYPE="Release"
+
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod5_3_ctest_and_presets/build/release
+cmake --build --preset release --target app -j
+
+./build/release/app/app
+Demo generator expressions
+PI = 3.14159
+2 + 3 = 5

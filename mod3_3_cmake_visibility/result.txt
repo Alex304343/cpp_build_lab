@@ -1,0 +1,20 @@
+cmake -S . -B build && cmake --build build && ./build/app
+-- The CXX compiler identification is GNU 13.3.0
+
+[100%] Built target app
+Demo CMake visibility
+PI = 3.14159
+2 + 3 = [LOG] add() called
+5
+
+cmake --build build
+[ 33%] Built target logger_lib
+[ 66%] Built target calc_lib
+[ 83%] Building CXX object CMakeFiles/app.dir/main.cpp.o
+/home/alex/vscode/experements/cmake_makefile/mod3_3_cmake_visibility/main.cpp:5:10: fatal error: logger.hpp: No such file or directory
+    5 | #include "logger.hpp"
+      |          ^~~~~~~~~~~~
+compilation terminated.
+gmake[2]: *** [CMakeFiles/app.dir/build.make:76: CMakeFiles/app.dir/main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:140: CMakeFiles/app.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2

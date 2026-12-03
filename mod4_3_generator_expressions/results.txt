@@ -1,0 +1,50 @@
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ cmake -S . -B build_debug -DCMAKE_BUILD_TYPE=Debug
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod4_3_generator_expressions/build_debug
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ cmake --build build_debug
+[ 83%] Building CXX object app/CMakeFiles/app.dir/main.cpp.o
+/home/alex/vscode/experements/cmake_makefile/mod4_3_generator_expressions/app/main.cpp: In function ‘int main()’:
+/home/alex/vscode/experements/cmake_makefile/mod4_3_generator_expressions/app/main.cpp:10:9: warning: unused variable ‘unused_var’ [-Wunused-variable]
+   10 |     int unused_var = 42; // Намеренное предупреждение!
+      |         ^~~~~~~~~~
+[100%] Linking CXX executable app
+[100%] Built target app
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ ./build_debug/app/app
+[TRACE] Debug generator expression is active!
+Demo generator expressions
+PI = 3.14159
+2 + 3 = [LOG] add() called
+5
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ cmake -S . -B build_release -DCMAKE_BUILD_TYPE=Release
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod4_3_generator_expressions/build_release
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ cmake --build build_release
+[ 83%] Building CXX object app/CMakeFiles/app.dir/main.cpp.o
+/home/alex/vscode/experements/cmake_makefile/mod4_3_generator_expressions/app/main.cpp: In function ‘int main()’:
+/home/alex/vscode/experements/cmake_makefile/mod4_3_generator_expressions/app/main.cpp:10:9: error: unused variable ‘unused_var’ [-Werror=unused-variable]
+   10 |     int unused_var = 42; // Намеренное предупреждение!
+      |         ^~~~~~~~~~
+cc1plus: all warnings being treated as errors
+gmake[2]: *** [app/CMakeFiles/app.dir/build.make:76: app/CMakeFiles/app.dir/main.cpp.o] Error 1
+gmake[1]: *** [CMakeFiles/Makefile2:205: app/CMakeFiles/app.dir/all] Error 2
+gmake: *** [Makefile:91: all] Error 2
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ cmake --build build_release
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_3_generator_expressions$ ./build_release/app/app 
+Demo generator expressions
+PI = 3.14159
+2 + 3 = [LOG] add() called
+5

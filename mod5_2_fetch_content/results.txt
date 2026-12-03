@@ -1,0 +1,47 @@
+alex@Alex:~/vscode/experements/cmake_makefile/mod5_2_fetch_content$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Configuring done (12.6s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod5_2_fetch_content/build
+alex@Alex:~/vscode/experements/cmake_makefile/mod5_2_fetch_content$ cmake --build build -j
+[  6%] Building CXX object logger/CMakeFiles/logger_lib.dir/src/logger.cpp.o
+[100%] Built target gmock_main
+alex@Alex:~/vscode/experements/cmake_makefile/mod5_2_fetch_content$ ls build/_deps
+./build/tests/calc_tests
+googletest-build  googletest-src  googletest-subbuild
+Running main() from /home/alex/vscode/experements/cmake_makefile/mod5_2_fetch_content/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from CalcTest
+[ RUN      ] CalcTest.AddsNumbers
+[LOG] add() called
+[LOG] add() called
+[       OK ] CalcTest.AddsNumbers (0 ms)
+[ RUN      ] CalcTest.MultipliesNumbers
+[LOG] mul() called
+[LOG] mul() called
+[       OK ] CalcTest.MultipliesNumbers (0 ms)
+[----------] 2 tests from CalcTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 2 tests.
+
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod5_2_fetch_content/build

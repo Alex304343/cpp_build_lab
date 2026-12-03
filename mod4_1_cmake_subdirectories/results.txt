@@ -1,0 +1,61 @@
+./build/app/app
+Demo CMake visibility
+PI = 3.14159
+2 + 3 = [LOG] add() called
+5
+
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_1_cmake_subdirectories$ ls build/logger build/calc build/app
+build/app:
+app  CMakeFiles  cmake_install.cmake  Makefile
+
+build/calc:
+CMakeFiles  cmake_install.cmake  libcalc_lib.a  Makefile
+
+build/logger:
+CMakeFiles  cmake_install.cmake  liblogger_lib.a  Makefile
+
+ cmake --build build
+-- Configuring done (0.0s)
+CMake Error at app/CMakeLists.txt:2 (target_link_libraries):
+  Target "app" links to:
+
+    Proj::calcc
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done (0.1s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+gmake: *** [Makefile:180: cmake_check_build_system] Error 1
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_1_cmake_subdirectories$ cmake -S . -B build
+-- Configuring done (0.0s)
+CMake Error at app/CMakeLists.txt:2 (target_link_libraries):
+  Target "app" links to:
+
+    Proj::calcc
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done (0.0s)
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+
+ cmake --build build
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod4_1_cmake_subdirectories/build
+[ 33%] Built target logger_lib
+[ 66%] Built target calc_lib
+[ 83%] Building CXX object app/CMakeFiles/app.dir/main.cpp.o
+[100%] Linking CXX executable app
+[100%] Built target app

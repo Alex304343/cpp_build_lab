@@ -1,0 +1,50 @@
+cmake -S . -B build_static
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs/build_static
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ cmake --build build_static -v
+Change Dir: '/home/alex/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs/build_static'
+
+
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ ./build_static/app
+[LOG] Starting calculations...
+2 + 3 = 5
+2 * 3 = 6
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ cmake -S . -B build_shared -DBUILD_SHARED_LIBS=ON
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs/build_shared
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ cmake --build build_shared -v
+Change Dir: '/home/alex/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs/build_shared'
+
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ ./build_shared/app
+[LOG] Starting calculations...
+2 + 3 = 5
+2 * 3 = 6
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ ldd ./build_shared/app
+        linux-vdso.so.1 (0x0000703150443000)
+        libcalc_lib.so => /home/alex/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs/build_shared/libcalc_lib.so (0x000070315042f000)
+        libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000703150000000)
+        libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007031503ea000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070314fc00000)
+        libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000703150301000)
+        /lib64/ld-linux-x86-64.so.2 (0x0000703150445000)
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_2_cmake_targets_and_libs$ ldd ./build_static/app
+        linux-vdso.so.1 (0x0000708df02fe000)
+        libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000708df0000000)
+        libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000708df02aa000)
+        libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000708defc00000)
+        libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000708deff17000)
+        /lib64/ld-linux-x86-64.so.2 (0x0000708df0300000)

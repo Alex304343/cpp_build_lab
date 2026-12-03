@@ -1,0 +1,6 @@
+add_library(metrics STATIC)
+add_library(project::metrics ALIAS metrics)
+target_sources(metrics PRIVATE src/metrics.cpp)
+target_include_directories(metrics PUBLIC include)
+target_link_libraries(metrics PRIVATE project::compile_options Threads::Threads)
+target_compile_features(metrics PUBLIC cxx_std_11)

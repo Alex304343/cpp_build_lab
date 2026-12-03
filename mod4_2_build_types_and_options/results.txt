@@ -1,0 +1,54 @@
+cmake -S . -B build_debug -DCMAKE_BUILD_TYPE=Debug
+CMake Error: The source directory "/home/alex/vscode/experements/cmake_makefile" does not appear to contain CMakeLists.txt.
+Specify --help for usage, or press the help button on the CMake GUI.
+alex@Alex:~/vscode/experements/cmake_makefile$ cd mod4_2_build_types_and_options/
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ cmake -S . -B build_debug -DCMAKE_BUILD_TYPE=Debug
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_debug
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ cmake --build build_debug -v
+Change Dir: '/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_debug'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile
+/usr/bin/cmake -S/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options -B/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_debug --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_debug/CMakeFiles /home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_debug//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_debug'
+
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ ./build_debug/app/app
+[DEBUG] Running in Debug mode!
+Demo CMake options
+PI = 3.14159
+2 + 3 = [LOG] add() called
+5
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ cmake -S . -B build_release -DCMAKE_BUILD_TYPE=Release -DCALC_ENABLE_LOGGING=OFF
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_release
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ cmake --build build_release -v
+Change Dir: '/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_release'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile
+/usr/bin/cmake -S/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options -B/home/alex/vscode/experements/cmake_makefile/mod4_2_build_types_and_options/build_release --check-build-system CMakeFiles/Makefile.cmake 0
+/
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ ./build_release/app/app 
+Demo CMake options
+PI = 3.14159
+2 + 3 = 5
+alex@Alex:~/vscode/experements/cmake_makefile/mod4_2_build_types_and_options$ grep --color=auto -E "CMAKE_BUILD_TYPE|CMAKE_CXX_COMPILER:|CALC_ENABLE" build_release/CMakeCache.txt
+CALC_ENABLE_LOGGING:BOOL=OFF
+CALC_ENABLE_WARNINGS:BOOL=ON
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++

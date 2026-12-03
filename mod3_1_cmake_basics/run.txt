@@ -1,0 +1,47 @@
+cmake -S . -B build
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_1_cmake_basics$ cmake --build build -v
+Change Dir: '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+
+Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile
+/usr/bin/cmake -S/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics -B/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build --check-build-system CMakeFiles/Makefile.cmake0
+/usr/bin/cmake -E cmake_progress_start /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build/CMakeFiles /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+/usr/bin/gmake  -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/depend
+gmake[2]: Entering directory '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+cd /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build/CMakeFiles/app.dir/DependInfo.cmake"--color="
+gmake[2]: Leaving directory '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+/usr/bin/gmake  -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/build
+gmake[2]: Entering directory '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+[ 25%] Building CXX object CMakeFiles/app.dir/src/main.cpp.o
+/usr/bin/c++  -I/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/include  -MD -MT CMakeFiles/app.dir/src/main.cpp.o -MF CMakeFiles/app.dir/src/main.cpp.o.d -o CMakeFiles/app.dir/src/main.cpp.o -c /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/src/main.cpp
+[ 50%] Building CXX object CMakeFiles/app.dir/src/calc.cpp.o
+/usr/bin/c++  -I/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/include  -MD -MT CMakeFiles/app.dir/src/calc.cpp.o -MF CMakeFiles/app.dir/src/calc.cpp.o.d -o CMakeFiles/app.dir/src/calc.cpp.o -c /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/src/calc.cpp
+[ 75%] Building CXX object CMakeFiles/app.dir/src/logger.cpp.o
+/usr/bin/c++  -I/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/include  -MD -MT CMakeFiles/app.dir/src/logger.cpp.o -MF CMakeFiles/app.dir/src/logger.cpp.o.d -o CMakeFiles/app.dir/src/logger.cpp.o -c /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/src/logger.cpp
+[100%] Linking CXX executable app
+/usr/bin/cmake -E cmake_link_script CMakeFiles/app.dir/link.txt --verbose=1
+/usr/bin/c++ CMakeFiles/app.dir/src/main.cpp.o CMakeFiles/app.dir/src/calc.cpp.o CMakeFiles/app.dir/src/logger.cpp.o -o app 
+gmake[2]: Leaving directory '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+[100%] Built target app
+gmake[1]: Leaving directory '/home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build'
+/usr/bin/cmake -E cmake_progress_start /home/alex/vscode/experements/cmake_makefile/mod3_1_cmake_basics/build/CMakeFiles 0
+
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_1_cmake_basics$ ./build/app 
+[LOG] Starting calculations...
+2 + 3 = 5
+2 * 3 = 6
+alex@Alex:~/vscode/experements/cmake_makefile/mod3_1_cmake_basics$ touch include/logger.hpp && cmake --build build
+[ 25%] Building CXX object CMakeFiles/app.dir/src/main.cpp.o
+[ 50%] Building CXX object CMakeFiles/app.dir/src/logger.cpp.o
+[ 75%] Linking CXX executable app
+[100%] Built target app
