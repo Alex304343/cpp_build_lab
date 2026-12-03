@@ -6,6 +6,11 @@ all:
 	$(MAKE) run-test-release
 	$(MAKE) run-debug
 	$(MAKE) run-release
+	$(MAKE) run-docker-test-debug
+	$(MAKE) run-docker-test-release
+	$(MAKE) run-docker-debug
+	$(MAKE) run-docker-release
+
 
 clean:
 	cmake -E rm -rf build
